@@ -60,7 +60,12 @@
         card.className = "action-card";
         card.href = btn.url || "#";
 
-        if (btn.openInNewTab) {
+        if (typeof btn.target === "string" && btn.target.trim()) {
+          card.target = btn.target.trim();
+          if (card.target === "_blank") {
+            card.rel = "noopener noreferrer";
+          }
+        } else if (btn.openInNewTab) {
           card.target = "_blank";
           card.rel = "noopener noreferrer";
         }
