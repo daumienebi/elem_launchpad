@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#008751">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Erhun Luxury Empire">
+  <title>Launchpad — Erhun Luxury Empire</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23008751'/%3E%3Crect y='54' width='64' height='10' rx='4' fill='%237a4495'/%3E%3Ctext x='50%25' y='52%25' text-anchor='middle' dominant-baseline='middle' fill='%23ffffff' font-family='sans-serif' font-size='32' font-weight='700'%3EE%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="brand-stripe" aria-hidden="true"></div>
+
+  <main class="launchpad">
+    <header class="header">
+      <div id="brand-mark" class="brand-mark" aria-hidden="true">E</div>
+      <div class="header-text">
+        <h1 id="store-title" class="store-title"></h1>
+        <p id="store-subtitle" class="store-subtitle"></p>
+      </div>
+    </header>
+
+    <section id="button-grid" class="button-grid" aria-label="Quick actions"></section>
+  </main>
+
+  <footer class="footer">
+    <p id="footer-help" class="footer-help"></p>
+  </footer>
+
+  <script src="config.js"></script>
+  <script>
+    (function renderLaunchpad() {
+      if (typeof APP_CONFIG === "undefined") return;
+
+      const storeTitle = document.getElementById("store-title");
+      const storeSubtitle = document.getElementById("store-subtitle");
+      const brandMark = document.getElementById("brand-mark");
+      const footerHelp = document.getElementById("footer-help");
+      const grid = document.getElementById("button-grid");
+
+      const name = APP_CONFIG.storeName || "Launchpad";
+      document.title = `Launchpad — ${name}`;
+      storeTitle.textContent = name;
+      storeSubtitle.textContent = APP_CONFIG.subtitle || "";
+      brandMark.textContent = name.trim().charAt(0).toUpperCase() || "E";
+      footerHelp.textContent = APP_CONFIG.footerHelpText || "";
+
+      const arrowSvg =
+        '<svg class="action-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>';
+
+      const fragment = document.createDocumentFragment();
+
+      (APP_CONFIG.buttons || []).forEach((btn) => {
+        const card = document.createElement("a");
+        card.className = "action-card";
+        card.href = btn.url || "#";
+
+        if (btn.openInNewTab) {
+          card.target = "_blank";
+          card.rel = "noopener noreferrer";
+        }
+
+        if (btn.accentColor && typeof btn.accentColor === "string") {
+          card.style.setProperty("--btn-accent", btn.accentColor.trim());
+        }
+
+        const top = document.createElement("div");
+        top.className = "action-card-top";
+
+        const iconWrap = document.createElement("span");
+        iconWrap.className = "action-icon";
+        iconWrap.setAttribute("aria-hidden", "true");
+
+        const iconValue = typeof btn.icon === "string" ? btn.icon.trim() : "";
+        if (iconValue.startsWith("<svg")) {
+          iconWrap.innerHTML = iconValue;
+        } else {
+          iconWrap.textContent = iconValue;
+        }
+
+        top.appendChild(iconWrap);
+        top.insertAdjacentHTML("beforeend", arrowSvg);
+
+        const content = document.createElement("div");
+        content.className = "action-content";
+
+        const title = document.createElement("h2");
+        title.className = "action-title";
+        title.textContent = btn.title || "";
+
+        const desc = document.createElement("p");
+        desc.className = "action-description";
+        desc.textContent = btn.description || "";
+
+        content.appendChild(title);
+        content.appendChild(desc);
+
+        card.appendChild(top);
+        card.appendChild(content);
+        fragment.appendChild(card);
+      });
+
+      grid.appendChild(fragment);
+    })();
+  </script>
+</body>
+</html>

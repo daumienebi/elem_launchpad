@@ -1,0 +1,353 @@
+/* ==========================================================================
+   DESIGN TOKENS — Change colors, borders, opacity, or sizes here in seconds
+   ========================================================================== */
+:root {
+  /* Page background and button base */
+  --bg-color: #f2f3ef;                    /* Soft washed white (avoids glare on tablet) */
+  --button-base: #fbfcf9;                 /* Neutral base blended with each button's action color */
+
+  /* Button color fill intensity (adjust percentages to make fills softer or bolder) */
+  --button-fill-opacity: 18%;             /* Resting fill */
+  --button-fill-hover-opacity: 26%;       /* Hover fill */
+  --button-fill-active-opacity: 34%;      /* Tap/press fill */
+  --button-border-opacity: 36%;           /* Button border tint */
+  --button-ledge-opacity: 44%;            /* Tactile 3D bottom edge */
+
+  /* Text colors */
+  --text-primary: #16201a;                /* High-contrast primary text */
+  --text-secondary: #3b4740;              /* Subtitles, descriptions, and footer */
+
+  /* Brand accent colors (Nigerian Green & Amethyst) */
+  --brand-primary: #008751;               /* Nigerian Green — primary brand accent */
+  --brand-secondary: #7a4495;             /* Amethyst — secondary brand accent */
+
+  /* Borders and shadows */
+  --border-color: #d8ddd7;                /* Dividers and default border */
+  --button-shadow: 0 5px 12px rgba(22, 32, 26, 0.06);
+  --button-shadow-hover: 0 8px 18px rgba(22, 32, 26, 0.1);
+
+  /* Corner radii and grid spacing */
+  --radius-button: 16px;                  /* Square button corner radius */
+  --radius-icon: 12px;                    /* Icon badge corner radius */
+  --grid-gap: clamp(12px, 1.8vw, 18px);
+
+  /* Typography and font sizes */
+  --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-size-title: clamp(1.3rem, 2vw, 1.7rem);
+  --font-size-subtitle: clamp(0.88rem, 1.15vw, 0.98rem);
+  --font-size-btn-title: clamp(0.98rem, 1.35vw, 1.16rem);
+  --font-size-btn-desc: clamp(0.78rem, 1vw, 0.9rem);
+  --font-size-footer: 0.88rem;
+}
+
+/* ==========================================================================
+   BASE & LAYOUT (sized so up to 8 buttons fit on a tablet screen without scroll)
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  background-color: var(--bg-color);
+}
+
+body {
+  min-height: 100dvh;
+  font-family: var(--font-family);
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  display: flex;
+  flex-direction: column;
+  line-height: 1.35;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle top accent bar in brand colors */
+.brand-stripe {
+  height: 4px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    var(--brand-primary) 0%,
+    var(--brand-primary) 65%,
+    var(--brand-secondary) 100%
+  );
+  flex-shrink: 0;
+}
+
+.launchpad {
+  --content-width: 100%;
+  width: 100%;
+  margin: 0 auto;
+  padding: clamp(14px, 2.2vh, 24px) clamp(16px, 3vw, 32px) clamp(10px, 1.6vh, 18px);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(14px, 2.4vh, 24px);
+}
+
+/* ==========================================================================
+   CENTERED HEADER
+   ========================================================================== */
+.header {
+  width: 100%;
+  max-width: var(--content-width);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.brand-mark {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  background-color: var(--brand-primary);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 1.2rem;
+  letter-spacing: -0.02em;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  box-shadow: inset 0 -3px 0 var(--brand-secondary);
+}
+
+.header-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.store-title {
+  font-size: var(--font-size-title);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+  line-height: 1.15;
+}
+
+.store-subtitle {
+  font-size: var(--font-size-subtitle);
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+
+/* ==========================================================================
+   SQUARE BUTTON GRID
+   - Mobile: 2 columns
+   - Tablet portrait (up to 8-9 buttons, no scroll): 3 columns
+   - Tablet landscape (up to 8 buttons in 4x2, no scroll): 4 columns
+   ========================================================================== */
+.button-grid {
+  width: 100%;
+  max-width: var(--content-width);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--grid-gap);
+}
+
+/* 11" tablet portrait (3 columns x 3 rows = up to 9 buttons without scroll) */
+@media (min-width: 600px) {
+  .launchpad {
+    --content-width: min(720px, calc(100dvh - 165px));
+  }
+
+  .button-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* 11" tablet landscape & desktop (4 columns x 2 rows = 8 buttons without scroll) */
+@media (min-width: 900px) {
+  .launchpad {
+    --content-width: min(960px, calc((100dvh - 165px) * 2));
+  }
+
+  .button-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* ==========================================================================
+   SQUARE TACTILE BUTTON WITH SOFT COLOR FILL
+   ========================================================================== */
+.action-card {
+  --btn-accent: var(--brand-primary);
+  position: relative;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: clamp(10px, 1.5vh, 14px);
+  padding: clamp(14px, 2vw, 20px) clamp(12px, 1.6vw, 18px);
+  background-color: rgba(0, 135, 81, 0.16);
+  background-color: color-mix(
+    in srgb,
+    var(--btn-accent) var(--button-fill-opacity),
+    var(--button-base)
+  );
+  border: 1.5px solid rgba(0, 135, 81, 0.34);
+  border-color: color-mix(
+    in srgb,
+    var(--btn-accent) var(--button-border-opacity),
+    transparent
+  );
+  border-radius: var(--radius-button);
+  box-shadow:
+    0 4px 0 rgba(0, 135, 81, 0.36),
+    var(--button-shadow);
+  box-shadow:
+    0 4px 0 color-mix(in srgb, var(--btn-accent) var(--button-ledge-opacity), transparent),
+    var(--button-shadow);
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: transform 0.1s ease, box-shadow 0.14s ease,
+    border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.action-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.action-icon {
+  width: clamp(46px, 6.2vh, 56px);
+  height: clamp(46px, 6.2vh, 56px);
+  border-radius: var(--radius-icon);
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+  background-color: var(--btn-accent);
+  box-shadow: 0 2px 6px rgba(22, 32, 26, 0.15);
+  font-size: clamp(1.4rem, 2.2vw, 1.7rem);
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.action-icon svg {
+  width: clamp(23px, 3vh, 28px);
+  height: clamp(23px, 3vh, 28px);
+  display: block;
+}
+
+.action-arrow {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 26px;
+  height: 26px;
+  padding: 5px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.58);
+  color: var(--btn-accent);
+  transition: transform 0.14s ease, background-color 0.14s ease;
+}
+
+.action-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+}
+
+.action-title {
+  font-size: var(--font-size-btn-title);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.action-description {
+  font-size: var(--font-size-btn-desc);
+  color: var(--text-secondary);
+  line-height: 1.3;
+}
+
+/* Hover state (pointer / mouse) */
+@media (hover: hover) {
+  .action-card:hover {
+    background-color: color-mix(
+      in srgb,
+      var(--btn-accent) var(--button-fill-hover-opacity),
+      var(--button-base)
+    );
+    border-color: color-mix(in srgb, var(--btn-accent) 52%, transparent);
+    box-shadow:
+      0 5px 0 color-mix(in srgb, var(--btn-accent) 50%, transparent),
+      var(--button-shadow-hover);
+    transform: translateY(-1px);
+  }
+
+  .action-card:hover .action-arrow {
+    background-color: rgba(255, 255, 255, 0.85);
+    transform: translate(1px, -1px);
+  }
+}
+
+/* Tactile push-down feedback on tablet tap */
+.action-card:active {
+  transform: translateY(3px);
+  background-color: color-mix(
+    in srgb,
+    var(--btn-accent) var(--button-fill-active-opacity),
+    var(--button-base)
+  );
+  border-color: var(--btn-accent);
+  box-shadow:
+    0 1px 0 color-mix(in srgb, var(--btn-accent) 55%, transparent),
+    0 2px 6px rgba(22, 32, 26, 0.08);
+}
+
+.action-card:active .action-arrow {
+  background-color: rgba(255, 255, 255, 0.9);
+}
+
+/* Keyboard focus accessibility */
+.action-card:focus-visible {
+  outline: 3px solid var(--btn-accent);
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   HELP FOOTER
+   ========================================================================== */
+.footer {
+  padding: 8px clamp(16px, 3vw, 32px) 14px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.footer-help {
+  max-width: 960px;
+  margin: 0 auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-color);
+  font-size: var(--font-size-footer);
+  color: var(--text-secondary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .action-card,
+  .action-arrow {
+    transition: none;
+  }
+}
